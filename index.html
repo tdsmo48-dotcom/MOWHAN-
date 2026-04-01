@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>โมหวานรับแก้เฟส - บริการแก้ปัญหาเฟซบุ๊กครบวงจร</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* , *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+--bg: #050505;
+--card: #0f1a12;
+--card2: #0a140d;
+--border: #1a3321;
+--pink: #2ecc71;
+--pink2: #aaffd4;
+--yellow: #f1c40f;
+--blue: #27ae60;
+--blue2: #95e0b6;
+--cyan: #58d68d;
+--text-bright: #ffffff;
+--text-mid: #d5e9dd;
+--text-soft: #a8c7b4;
+}
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+font-family: 'Mitr', sans-serif;
+background: var(--bg);
+color: var(--text-bright);
+min-height: 100vh;
+overflow-x: hidden;
+}
+body::before {
+content: '';
+position: fixed; inset: 0; pointer-events: none; z-index: 0;
+background: var(--bg);
+}
+body::after {
+content: '';
+position: fixed; inset: 0; pointer-events: none; z-index: 0;
+background:
+radial-gradient(ellipse 70% 40% at 50% 0%, rgba(46,204,113,.15) 0%, transparent 70%),
+radial-gradient(ellipse 50% 35% at 90% 100%, rgba(241,196,15,.08) 0%, transparent 60%);
+}
+
+/* TOP ELEMENTS (KEEP 100%) */
+.top-status-bar {
+   position: relative; z-index: 10;
+   background: rgba(0,0,0,0.6);
+   backdrop-filter: blur(10px);
+   border-bottom: 1px dashed var(--border);
+   padding: 10px 18px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+}
+.status-indicator {
+   display: flex; align-items: center; gap: 8px; font-size: 0.75rem; color: var(--pink);
+}
+.status-dot-blink {
+   width: 8px; height: 8px; background: var(--pink); border-radius: 50%;
+   animation: blink 1.5s infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+.badge-container {
+   display: flex; gap: 6px; padding: 10px 18px 0; position: relative; z-index: 5;
+}
+.mini-badge {
+   width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border);
+   background: var(--card); display: flex; align-items: center; justify-content: center;
+   font-size: 0.9rem; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* HERO */
+.hero {
+position: relative; z-index: 1;
+padding: 30px 18px 36px;
+overflow: hidden;
+}
+.hero-blob {
+position: absolute; width: 300px; height: 300px; border-radius: 50%;
+background: radial-gradient(circle, rgba(46,204,113,.15), transparent 70%);
+right: -70px; top: -20px; pointer-events: none;
+}
+.hero-tag {
+display: inline-block; padding: 4px 14px;
+background: var(--blue); border-radius: 4px;
+font-size: .72rem; font-weight: 600; color: #fff; letter-spacing: .4px;
+margin-bottom: 18px; animation: pop .5s ease both;
+}
+.hero-name {
+font-size: clamp(2.5rem, 10vw, 3.5rem); font-weight: 600; line-height: .95;
+color: var(--yellow);
+text-shadow: 0 0 40px rgba(241,196,15,.2), 3px 3px 0 rgba(0,0,0,.4);
+letter-spacing: -1px; animation: pop .55s .08s ease both;
+}
+.hero-name span { color: var(--pink); display: block; }
+.hero-desc {
+margin-top: 14px; font-size: .9rem;
+color: var(--text-mid); line-height: 1.6;
+animation: pop .55s .16s ease both;
+}
+.hero-actions {
+margin-top: 22px; display: flex; gap: 10px; flex-wrap: wrap;
+animation: pop .55s .22s ease both;
+}
+.btn-main {
+padding: 12px 26px; background: var(--blue); border-radius: 999px;
+font-family: 'Mitr', sans-serif; font-size: .88rem; font-weight: 600;
+color: #fff; text-decoration: none;
+box-shadow: 0 4px 20px rgba(46,204,113,.35); transition: .2s;
+}
+.btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(46,204,113,0.5); }
+.btn-ghost {
+padding: 12px 22px; border-radius: 999px;
+border: 1.5px dashed var(--pink); /* DASHED LINE BUTTON */
+font-family: 'Mitr', sans-serif; font-size: .88rem;
+color: var(--pink2); text-decoration: none; transition: .2s;
+}
+.btn-ghost:hover { border-color: var(--pink2); background: rgba(46,204,113,0.1); }
+
+/* SECTION HEADER */
+.sh { display: flex; align-items: center; gap: 10px; padding: 0 18px; margin-bottom: 14px; }
+.sh-dot {
+width: 8px; height: 8px; border-radius: 50%;
+background: var(--pink); box-shadow: 0 0 8px rgba(46,204,113,.7); flex-shrink: 0;
+}
+.sh h2 { font-size: 1rem; font-weight: 600; color: var(--yellow); }
+.sh .sh-note { font-size: .78rem; color: var(--blue2); margin-left: 4px; }
+.divider { height: 1px; background: rgba(46,204,113,.12); margin: 0 18px 24px; }
+
+/* SERVICES (KEEP STRUCTURE) */
+.svc-sec { position: relative; z-index: 1; padding: 28px 0 20px; }
+.svc-stack { display: flex; flex-direction: column; gap: 10px; margin: 0 18px; }
+.svc-row {
+display: flex; align-items: center; gap: 16px;
+background: var(--card); border: 1px solid var(--border);
+border-radius: 16px; padding: 14px 18px; transition: .2s;
+}
+.svc-row:hover { border-color: var(--pink); transform: translateX(4px); }
+.svc-num { font-size: 1.1rem; font-weight: 600; color: rgba(255,255,255,.2); line-height: 1; flex-shrink: 0; width: 28px; }
+.svc-icon { font-size: 1.3rem; flex-shrink: 0; }
+.svc-name { font-size: .82rem; font-weight: 500; color: var(--text-bright); }
+
+/* EXAMPLE (KEEP STRUCTURE) */
+.ex-sec { position: relative; z-index: 1; padding: 28px 0 20px; }
+.ex-card {
+margin: 0 18px; display: flex; align-items: center; justify-content: space-between;
+background: var(--card); border: 1.5px solid rgba(46,204,113,.3);
+border-radius: 16px; padding: 18px 20px;
+text-decoration: none; color: var(--text-bright); transition: .2s;
+}
+.ex-card:hover { box-shadow: 0 0 24px rgba(46,204,113,.22); border-color: var(--pink); }
+.ex-left { display: flex; gap: 14px; align-items: center; }
+.ex-icon { font-size: 1.7rem; }
+.ex-title { font-size: .9rem; font-weight: 600; color: var(--pink2); }
+.ex-url { font-size: .7rem; color: var(--text-soft); margin-top: 2px; }
+
+/* PRICE (KEEP STRUCTURE) */
+.price-sec { position: relative; z-index: 1; padding: 28px 0 20px; }
+.price-banner {
+margin: 0 18px 14px;
+background: var(--card); border: 1.5px solid var(--border);
+border-radius: 18px; padding: 20px 22px; position: relative; overflow: hidden;
+}
+.price-banner::before {
+content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+background: linear-gradient(90deg, var(--pink), var(--yellow), var(--pink));
+}
+.pb-label { font-size: .7rem; color: var(--blue2); letter-spacing: .5px; }
+.pb-price {
+font-size: 2.8rem; font-weight: 600; line-height: 1;
+color: var(--yellow); text-shadow: 0 0 20px rgba(241,196,15,.35); margin: 4px 0;
+}
+.pb-price sup { font-size: 1.1rem; vertical-align: super; color: var(--pink2); }
+.pb-note { font-size: .75rem; color: var(--blue2); line-height: 1.55; }
+
+.price-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 18px 14px; }
+.pg-card {
+background: var(--card2); border: 1px solid var(--border);
+border-radius: 14px; padding: 14px 16px;
+}
+.pg-range { font-size: .68rem; color: var(--blue2); }
+.pg-price { font-size: 1rem; font-weight: 600; color: var(--pink2); margin-top: 2px; }
+.pg-sub { font-size: .62rem; color: var(--text-soft); margin-top: 4px; }
+
+.chips-row { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 18px; }
+.chip {
+display: flex; align-items: center; gap: 5px;
+padding: 6px 14px;
+background: rgba(46,204,113,.1); border: 1px solid rgba(46,204,113,.28);
+border-radius: 999px; font-size: .73rem; color: var(--pink2);
+}
+
+/* RULES (KEEP STRUCTURE) */
+.rules-sec { position: relative; z-index: 1; padding: 28px 0 20px; }
+.rule-list { margin: 0 18px; display: flex; flex-direction: column; gap: 8px; }
+.rule-card {
+display: flex; gap: 12px; align-items: flex-start;
+padding: 14px 16px; border-radius: 14px; font-size: .82rem; line-height: 1.6;
+}
+.rule-card.yellow { background: rgba(241,196,15,.07); border: 1px solid rgba(241,196,15,.3); color: var(--yellow); }
+.rule-card.pink { background: rgba(46,204,113,.07); border: 1px solid rgba(46,204,113,.3); color: var(--pink2); }
+.rule-card.blue { background: rgba(88,214,141,.07); border: 1px solid rgba(88,214,141,.3); color: var(--blue2); }
+.ri { font-size: 1rem; flex-shrink: 0; margin-top: 2px; }
+
+/* STEPS (KEEP STRUCTURE) */
+.steps-sec { position: relative; z-index: 1; padding: 28px 0 20px; }
+.time-row { display: flex; gap: 8px; padding: 0 18px; margin-bottom: 16px; flex-wrap: wrap; }
+.tc { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; font-size: .75rem; }
+.tc-norm { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: var(--text-mid); }
+.tc-fast { background: rgba(241,196,15,.07); border: 1px solid rgba(241,196,15,.28); color: var(--yellow); }
+.steps-wrap { margin: 0 18px; display: flex; flex-direction: column; }
+.step-row { display: flex; gap: 0; }
+.step-left { display: flex; flex-direction: column; align-items: center; width: 40px; flex-shrink: 0; }
+.step-circle {
+width: 32px; height: 32px; border-radius: 50%;
+background: var(--pink); display: flex; align-items: center; justify-content: center;
+font-size: .78rem; font-weight: 600; color: #fff;
+box-shadow: 0 0 12px rgba(46,204,113,.5); flex-shrink: 0;
+}
+.step-line {
+width: 2px; flex: 1; min-height: 20px;
+background: linear-gradient(180deg, var(--pink) 0%, transparent 100%);
+opacity: .28; margin: 4px 0;
+}
+.step-row:last-child .step-line { display: none; }
+.step-content { padding: 4px 0 22px 14px; flex: 1; }
+.step-content .st { font-size: .85rem; font-weight: 500; color: var(--text-bright); }
+.step-content .sd { font-size: .75rem; color: var(--text-soft); margin-top: 2px; }
+
+/* COURSE (KEEP STRUCTURE) */
+.course-sec { position: relative; z-index: 1; padding: 28px 0 20px; }
+.course-card {
+margin: 0 18px;
+background: linear-gradient(135deg, #0d1410, #141a0f);
+border: 1.5px solid #1a3321; border-radius: 20px; padding: 22px;
+position: relative; overflow: hidden;
+}
+.cc-tag {
+display: inline-block; padding: 3px 10px;
+background: rgba(46,204,113,.12); border: 1px solid rgba(46,204,113,.28);
+border-radius: 999px; font-size: .65rem; color: var(--pink2); margin-bottom: 10px;
+}
+.cc-title { font-size: .92rem; font-weight: 600; color: var(--text-bright); line-height: 1.5; }
+.cc-desc { font-size: .75rem; color: var(--text-soft); margin-top: 8px; line-height: 1.65; }
+.cc-bottom { margin-top: 16px; display: flex; align-items: center; justify-content: space-between; }
+.cc-price { font-size: 1.4rem; font-weight: 600; color: var(--yellow); }
+.cc-btn {
+padding: 9px 20px;
+background: linear-gradient(135deg, #27ae60, #1a5e37);
+border-radius: 999px;
+font-family: 'Mitr', sans-serif; font-size: .78rem; font-weight: 500;
+color: #fff; text-decoration: none; transition: .2s;
+}
+
+/* CONTACT (KEEP STRUCTURE) */
+.contact-sec { position: relative; z-index: 1; padding: 28px 0 20px; }
+.contact-list { margin: 0 18px; display: flex; flex-direction: column; gap: 10px; }
+.ct-card {
+display: flex; align-items: center; gap: 14px;
+padding: 16px 18px;
+background: var(--card); border: 1px solid var(--border);
+border-radius: 16px; text-decoration: none; color: var(--text-bright); transition: .2s;
+}
+.ct-card:hover { border-color: var(--pink); transform: translateX(3px); }
+.ct-icon {
+width: 42px; height: 42px; border-radius: 12px;
+display: flex; align-items: center; justify-content: center;
+font-size: 1.4rem; flex-shrink: 0;
+}
+.ct-icon.fb { background: #1877f2; }
+.ct-icon.line { background: #00b900; }
+.ct-name { font-size: .88rem; font-weight: 600; color: var(--text-bright); }
+.ct-handle { font-size: .7rem; color: var(--text-soft); margin-top: 2px; }
+.ct-arr { margin-left: auto; color: var(--pink); }
+
+footer {
+position: relative; z-index: 1;
+margin-top: 16px; padding: 24px 18px 52px;
+border-top: 1px solid rgba(46,204,113,.12); text-align: center;
+}
+.ft-brand { font-size: .82rem; font-weight: 600; color: var(--yellow); letter-spacing: 1px; }
+.ft-sub { font-size: .7rem; color: var(--text-soft); margin-top: 4px; }
+
+/* ANIMATIONS (KEEP ALL) */
+@keyframes pop {
+from { opacity: 0; transform: scale(.94) translateY(10px); }
+to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.sp {
+position: fixed; pointer-events: none; z-index: 0;
+font-size: .65rem; opacity: 0; animation: rise linear infinite;
+}
+@keyframes rise {
+0% { transform: translateY(100vh); opacity: 0; }
+8% { opacity: .7; }
+92% { opacity: .4; }
+100% { transform: translateY(-8vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- STATUS BAR (REQUIREMENT: KEEP & ADD) -->
+<div class="top-status-bar">
+   <div class="status-indicator">
+       <div class="status-dot-blink"></div>
+       <span>สถานะ: พร้อมดำเนินการ (เช็คคิวล่าสุด 08:00)</span>
+   </div>
+   <a href="#steps" style="color: var(--yellow); font-size: 0.7rem; text-decoration: none; border: 1px dashed var(--yellow); padding: 2px 8px; border-radius: 4px;">ตรวจสอบคิวงาน</a>
+</div>
+
+<!-- BADGES (REQUIREMENT: KEEP & ADD) -->
+<div class="badge-container">
+   <div class="mini-badge" title="ประสบการณ์ 4 ปี">🛡️</div>
+   <div class="mini-badge" title="กู้คืนได้จริง">🔓</div>
+   <div class="mini-badge" title="ปลอดภัย 100%">🔒</div>
+   <div class="mini-badge" title="ดูแล 400+ เคส">✅</div>
+</div>
+
+<script>
+/* STAR ANIMATION (REQUIREMENT: DON'T DELETE) */
+['✦','✧','✩','✳','·'].forEach(c=>{
+for(let j=0;j<3;j++){
+const s=document.createElement('span');
+s.className='sp'; s.textContent=c;
+s.style.left=Math.random()*100+'vw';
+s.style.animationDuration=(9+Math.random()*12)+'s';
+s.style.animationDelay=(Math.random()*14)+'s';
+s.style.color=Math.random()>.5?'#2ecc71':'#f1c40f';
+document.body.appendChild(s);
+}
+});
+</script>
+
+<section class="hero" id="home">
+<div class="hero-blob"></div>
+<div class="hero-tag">🛡️ โมหวานรับแก้เฟส ประสบการณ์ 4 ปี+</div>
+<h1 class="hero-name">โมหวาน<span>รับแก้เฟส</span></h1>
+<p class="hero-desc">รับกู้คืนบัญชีเฟซบุ๊กที่ติดปัญหาทุกรูปแบบ<br>เน้นความปลอดภัย ซื่อสัตย์ และทำตามขั้นตอนที่ถูกต้อง ✨</p>
+<div class="hero-actions">
+<a href="https://www.facebook.com/share/1SWb3STXwW/?mibextid=wwXIfr" class="btn-main" target="_blank">แจ้งปัญหาด่วน 📥</a>
+<a href="#ex" class="btn-ghost">ดูรีวิวจากลูกค้า</a>
+</div>
+</section>
+
+<section class="svc-sec" id="services">
+<div class="sh"><div class="sh-dot"></div><h2>ปัญหาที่รับแก้ไข 🛠️</h2><span class="sh-note">— ประเมินฟรี</span></div>
+<div class="divider"></div>
+<div class="svc-stack">
+<div class="svc-row">
+<div class="svc-num">01</div><div class="svc-icon">🔐</div>
+<div class="svc-name">เจาะ/แก้บังคับสองชั้น (2FA) ทั่วไป-ขั้นสูง</div>
+</div>
+<div class="svc-row">
+<div class="svc-num">02</div><div class="svc-icon">🟣</div>
+<div class="svc-name">เฟสติดล็อค / ล็อคม่วง / ติดล็อคตัดบัตร</div>
+</div>
+<div class="svc-row">
+<div class="svc-num">03</div><div class="svc-icon">⛔</div>
+<div class="svc-name">ระงับ 180 วัน / ระงับถาวร (ไอจี/30วัน)</div>
+</div>
+<div class="svc-row">
+<div class="svc-num">04</div><div class="svc-icon">👤</div>
+<div class="svc-name">กู้คืนเฟสสร้างเอง / เฟสถูกแฮก</div>
+</div>
+</div>
+</section>
+
+<section class="ex-sec" id="ex">
+<div class="sh"><div class="sh-dot"></div><h2>รีวิวงานแก้ ⭐</h2><span class="sh-note">— ดูตัวอย่างเคสจริง</span></div>
+<div class="divider"></div>
+<a href="https://drive.google.com/drive/folders/1J9ZrWUPEbL1zpWgVN5rEIn4Eq7QBkQnK" class="ex-card" target="_blank">
+<div class="ex-left">
+<div class="ex-icon">📁</div>
+<div><div class="ex-title">คลังรีวิวแก้เฟส คลิ๊ก!</div><div class="ex-url">Google Drive Reviews</div></div>
+</div>
+<div class="ex-arrow">→</div>
+</a>
+</section>
+
+<section class="price-sec" id="price">
+<div class="sh"><div class="sh-dot"></div><h2>เรทราคาบริการ 💳</h2><span class="sh-note">— เริ่มต้น 300.-</span></div>
+<div class="divider"></div>
+<div class="price-banner">
+<div class="pb-label">ราคาประเมินตามความยาก (เริ่มต้น)</div>
+<div class="pb-price"><sup>฿</sup>300</div>
+<div class="pb-note">ระยะเวลา: 5-60 นาที (เคสทั่วไป) / 1-30 วัน (เคสยากมาก) <br> เคสระงับถาวรอาจใช้เวลานานหลายเดือน ✨</div>
+</div>
+<div class="price-grid">
+<div class="pg-card"><div class="pg-range">ติดล็อค/ม่วง/บัตร</div><div class="pg-price">300 - 2,000.-</div><div class="pg-sub">ตามอาการที่เป็น</div></div>
+<div class="pg-card"><div class="pg-range">แก้สองชั้น (2FA)</div><div class="pg-price">500 - 2,500.-</div><div class="pg-sub">ทั่วไป - ขั้นสูง</div></div>
+<div class="pg-card"><div class="pg-range">ระงับ 180 วัน</div><div class="pg-price">800 - 1,200.-</div><div class="pg-sub">เช็คประวัติก่อนแก้</div></div>
+<div class="pg-card"><div class="pg-range">ระงับถาวรทุกกรณี</div><div class="pg-price">8k - 15k.-</div><div class="pg-sub">งานหิน/ใช้เวลาสูง</div></div>
+</div>
+<div class="chips-row">
+<div class="chip">🛡️ ประกัน 7-30 วัน</div>
+<div class="chip">❌ แก้ไม่ได้คืนเงิน*</div>
+<div class="chip">⚡ กู้เฟสสร้างเอง 800+</div>
+</div>
+</section>
+
+<section class="rules-sec" id="rules">
+<div class="sh"><div class="sh-dot"></div><h2>กฎและเงื่อนไข 📍</h2><span class="sh-note">— โปรดอ่าน</span></div>
+<div class="divider"></div>
+<div class="rule-list">
+<div class="rule-card yellow"><span class="ri">⚠️</span><span><strong>นโยบายความปลอดภัย:</strong> ไม่รับงานโกง/ผิดกฎหมาย ไม่ขโมยบัญชี และไม่เก็บข้อมูลลูกค้า</span></div>
+<div class="rule-card pink"><span class="ri">✅</span><span><strong>เงื่อนไขการคืนเงิน:</strong> คืนเงินกรณีแก้ไม่ได้ (ยกเว้นมัดจำเคสระงับถาวรตามที่ตกลงกัน)</span></div>
+<div class="rule-card blue"><span class="ri">🔥</span><span><strong>ประกาศสำคัญ:</strong> หากแก้สำเร็จแต่ไม่ชำระเงิน ขอสงวนสิทธิ์ยึดรหัสและปิดบัญชีถาวรทันที</span></div>
+</div>
+</section>
+
+<section class="steps-sec" id="steps">
+<div class="sh"><div class="sh-dot"></div><h2>ขั้นตอนการใช้บริการ 📋</h2></div>
+<div class="divider"></div>
+<div class="time-row">
+<div class="tc tc-norm">👤 เกี่ยวกับเรา: ประสบการณ์ 4 ปี+</div>
+<div class="tc tc-fast">📊 ดูแลแล้ว 400+ เคส</div>
+</div>
+<p style="font-size:.7rem;color:var(--text-soft);padding:0 18px;margin-bottom:18px;">* เตรียมข้อมูล: อีเมล, เบอร์, รหัสผ่าน, ชื่อ/ลิงก์โปรไฟล์ ให้พร้อม</p>
+<div class="steps-wrap">
+<div class="step-row">
+<div class="step-left"><div class="step-circle">1</div><div class="step-line"></div></div>
+<div class="step-content"><div class="st">แจ้งปัญหา & ประเมินราคา</div><div class="sd">อธิบายปัญหา ร้านจะแจ้งราคาและเงื่อนไข</div></div>
+</div>
+<div class="step-row">
+<div class="step-left"><div class="step-circle">2</div><div class="step-line"></div></div>
+<div class="step-content"><div class="st">เริ่มดำเนินการแก้ไข</div><div class="sd">ร้านเริ่มงาน มีการแจ้งสถานะอัปเดตเป็นระยะ</div></div>
+</div>
+<div class="step-row">
+<div class="step-left"><div class="step-circle">3</div><div class="step-line"></div></div>
+<div class="step-content"><div class="st">ชำระเงินค่าบริการ</div><div class="sd">เมื่อแก้ไขสำเร็จเรียบร้อย ชำระเงินตามที่ตกลง</div></div>
+</div>
+<div class="step-row">
+<div class="step-left"><div class="step-circle">4</div></div>
+<div class="step-content"><div class="st">รับรหัสคืน & ประกันงาน</div><div class="sd">รับบัญชีคืน พร้อมประกันหลังการแก้ 7-30 วัน</div></div>
+</div>
+</div>
+</section>
+
+<section class="course-sec">
+<div class="sh"><div class="sh-dot"></div><h2>คำถามที่พบบ่อย ❓</h2></div>
+<div class="divider"></div>
+<div class="course-card">
+<div class="cc-tag">🛡️ Reliability</div>
+<div class="cc-title">🌸 แก้ไม่ได้คืนเงินไหม? มีประกันไหม?</div>
+<div class="cc-desc">ร้านโมหวานคืนเงินให้ในกรณีที่ทำไม่ได้จริงตามเงื่อนไข และมีประกันความพึงพอใจ 7-30 วันตามแต่ละเคสที่ตกลงกันไว้ค่ะ</div>
+<div class="cc-bottom">
+<div class="cc-price">TrueMoney<small> / PromptPay</small></div>
+<a href="https://tmn.app.link/5Tqdn2VAY1b" class="cc-btn">ชำระเงิน →</a>
+</div>
+</div>
+</section>
+
+<section class="contact-sec" id="contact">
+<div class="sh"><div class="sh-dot"></div><h2>ช่องทางติดต่อเรา 📱</h2></div>
+<div class="divider"></div>
+<div class="contact-list">
+<a href="https://www.facebook.com/share/1SWb3STXwW/?mibextid=wwXIfr" class="ct-card" target="_blank">
+<div class="ct-icon fb">📘</div>
+<div><div class="ct-name">Facebook : โมหวานรับแก้เฟส</div><div class="ct-handle">เพจหลัก ติดต่อได้ 08:00-00:00</div></div>
+<div class="ct-arr">→</div>
+</a>
+<a href="https://lin.ee/zPvjWrN" class="ct-card" target="_blank">
+<div class="ct-icon line">💚</div>
+<div><div class="ct-name">LINE : @zPvjWrN</div><div class="ct-handle">คุยผ่านไลน์ (ตอบเร็วที่สุด)</div></div>
+<div class="ct-arr">→</div>
+</a>
+<div class="ct-card">
+<div class="ct-icon" style="background:#f1c40f;">📞</div>
+<div><div class="ct-name">เบอร์โทรติดต่อ</div><div class="ct-handle">082-573-1173 (กรณีฉุกเฉิน)</div></div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="ft-brand">✦ MOWAHN FACEBOOK SERVICES ✦</div>
+<div class="ft-sub">ประสบการณ์กู้คืนบัญชีมากกว่า 4 ปี 🛡️</div>
+</footer>
+
+</body>
+</html>
